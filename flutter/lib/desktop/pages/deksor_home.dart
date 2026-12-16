@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/widgets/peer_tab_page.dart';
 import 'package:flutter_hbb/desktop/widgets/deksor_gate.dart';
+import 'package:flutter_hbb/desktop/widgets/deksor_password.dart';
 import 'package:flutter_hbb/desktop/widgets/deksor_update.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/state_model.dart';
@@ -539,23 +540,7 @@ class _DeksorHomeState extends State<DeksorHome> with TickerProviderStateMixin {
           ),
           const SizedBox(height: 12),
           _rise(
-            Material(
-              color: _ink,
-              shape: deksorCut(14),
-              clipBehavior: Clip.antiAlias,
-              child: Theme(
-                data: MyTheme.darkTheme,
-                child: Row(
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.only(left: 16, right: 4),
-                      child: Icon(Icons.shield_rounded, color: _gold, size: 20),
-                    ),
-                    Expanded(child: widget.passwordBoard),
-                  ],
-                ),
-              ),
-            ),
+            DeksorPasswordCard(passwordBoard: widget.passwordBoard),
             0.8,
           ),
           const SizedBox(height: 10),
